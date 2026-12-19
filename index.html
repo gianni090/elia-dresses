@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÉLIA — платья с открытой спиной</title>
+<meta name="description" content="Платье мини с открытой спиной и двумя бантами. Коллекция ÉLIA в чёрном и молочном оттенках.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="images/cover.webp" as="image">
+<link rel="preload" href="fonts/CormorantGaramond_400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body id="top">
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14.6 2 8.6C2 2.8 9 1.4 12 6.7 15 1.4 22 2.8 22 8.6 22 14.6 12 21 12 21Z"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M7 10h6m-3-3v6m5 2 6 6"/></symbol>
+</svg>
+<header>
+<button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24"><path d="M1 8h22M1 16h22"/></svg></button>
+<nav id="navigation"><a href="#collection" data-mode="model">Коллекция</a><a href="#details">Детали</a><a href="#collection" data-mode="photo">Фото платьев</a></nav>
+<a href="#top" class="logo">ÉLIA</a>
+<button id="favorites" aria-label="Избранное"><span>Избранное</span><svg><use href="#heart"/></svg><b hidden></b></button>
+</header>
+<main>
+<section class="hero" aria-label="Капсульная коллекция">
+<div class="scene">
+<img src="images/cover.webp" alt="Визуализация чёрного платья спереди и молочного со спины" fetchpriority="high">
+<img src="images/reverse.webp" alt="Визуализация чёрного платья со спины и молочного спереди" aria-hidden="true">
+<button class="pin dark" data-look="black" aria-label="Открыть чёрное платье"><svg><use href="#plus"/></svg><span>Чёрное</span></button>
+<button class="pin light" data-look="ivory" aria-label="Открыть молочное платье"><svg><use href="#plus"/></svg><span>Молочное</span></button>
+</div>
+<div class="intro">
+<p class="eyebrow">Капсульная коллекция</p>
+<h1>Один силуэт.<br><i>Два оттенка.</i></h1>
+<a class="primary" data-mode="model" href="#collection">Смотреть коллекцию</a>
+</div>
+<div class="pager">
+<button class="circle" aria-label="Предыдущий кадр"><svg><use href="#prev"/></svg></button>
+<button class="circle" aria-label="Следующий кадр"><svg><use href="#next"/></svg></button>
+<div class="progress" aria-live="polite"><span>01</span><div></div>02</div>
+</div>
+</section>
+<section id="collection" class="section">
+<div class="sectionTitle">
+<h2>Коллекция</h2>
+<div class="switch" id="view"><button data-mode="model" aria-pressed="true">На модели</button><button data-mode="photo" aria-pressed="false">Фото платьев</button></div>
+</div>
+<div id="cards"></div>
+<p class="note" id="note"></p>
+</section>
+<section id="details">
+<div class="detailPhoto"><img src="images/cover.webp" loading="lazy" alt="Бант на спинке молочного платья крупным планом"></div>
+<div class="story">
+<p class="eyebrow">Детали кроя</p>
+<h2>Два банта</h2>
+<p>Маленький бант у круглой горловины повторяется на спине. Здесь он соединяет края глубокого V-образного выреза, а две узкие ленты свободно спускаются от талии.</p>
+<button class="under" id="showBack">Рассмотреть со спины</button>
+</div>
+</section>
+</main>
+<footer><a href="#top" class="logo">ÉLIA</a><span>Коллекция платьев</span><a href="#top">Наверх</a></footer>
+<dialog id="saved" aria-labelledby="savedTitle">
+<button class="close" aria-label="Закрыть избранное"><svg><use href="#cross"/></svg></button>
+<h2 id="savedTitle">Избранное</h2><div id="list"></div>
+<a href="#collection" class="under">К коллекции</a>
+</dialog>
+<dialog id="product" aria-labelledby="productTitle">
+<button class="close" aria-label="Закрыть карточку"><svg><use href="#cross"/></svg></button>
+<div class="layout">
+<button class="picture" id="big" aria-label="Увеличить изображение"></button>
+<div class="information">
+<p class="eyebrow">ÉLIA</p>
+<h2 id="productTitle">Платье мини с открытой спиной</h2>
+<div id="color"></div>
+<div class="swatches"><button data-color="black" aria-label="Чёрный"></button><button data-color="ivory" aria-label="Молочный"></button></div>
+<div class="switch"><button data-source="model">На модели</button><button data-source="photo">Фото платья</button></div>
+<div class="angles"><button data-side="front">Спереди</button><button data-side="back">Со спины</button></div>
+<p class="note" id="caption"></p>
+<button class="primary" id="save"></button>
+</div>
+</div>
+</dialog>
+<dialog id="full" aria-label="Увеличенное фото">
+<button class="close" aria-label="Закрыть фото"><svg><use href="#cross"/></svg></button>
+<button id="magnify" aria-label="Изменить масштаб"></button>
+<button class="circle" id="flip" aria-label="Сменить ракурс"><svg><use href="#next"/></svg></button>
+</dialog>
+</body></html>
